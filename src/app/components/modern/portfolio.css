@@ -125,3 +125,44 @@
   .ab-wrap { width: calc(100% - 2rem); }
   .ab-grid, .ab-form-row { grid-template-columns: 1fr; }
 }
+
+.ab-case-cover {
+  display: grid;
+  gap: 1rem;
+  align-content: center;
+  min-height: 13rem;
+  padding: clamp(1.25rem, 4vw, 2.5rem);
+  color: #e3f5d4;
+  background-color: #243f33;
+  background-image: repeating-linear-gradient(0deg, transparent 0 23px, #f1f8eb16 23px 24px), repeating-linear-gradient(90deg, transparent 0 23px, #f1f8eb16 23px 24px);
+}
+
+.ab-case-cover--nigeria-cultural-explorer { background-color: #3d442b; }
+.ab-case-cover--scientific-calculator { background-color: #273d49; }
+.ab-case-cover-mark { display: grid; place-items: center; width: 3.55rem; height: 3.55rem; border: 1px solid currentColor; border-radius: .55rem; }
+.ab-case-cover ol { padding: 0; margin: 0; list-style: none; display: flex; flex-wrap: wrap; gap: .45rem; }
+.ab-case-cover li { padding: .4rem .65rem; background: #15211ccc; color: #f3f9ec; border: 1px solid #edf7ed55; border-radius: .35rem; font-size: .875rem; }
+.ab-featured { display: grid; grid-template-columns: 1.25fr 1fr; border: 1px solid var(--ab-line); border-radius: .7rem; overflow: hidden; background: white; }
+.ab-featured-copy { padding: clamp(1.35rem, 4vw, 2.8rem); }
+.ab-featured h3 { font-size: clamp(2rem, 4.2vw, 3.25rem); }
+.ab-featured h3 + p { margin-block: .7rem 1.1rem; color: var(--ab-muted); }
+.ab-home-projects { margin-top: 1rem; }
+.ab-home-projects > h3 { margin-block: 2rem 1rem; }
+.ab-study-hero { padding-block: clamp(3rem, 7vw, 6rem); display: grid; grid-template-columns: 1.15fr 1fr; gap: clamp(1.5rem, 5vw, 4rem); align-items: center; }
+.ab-study-hero .ab-label { margin-top: 1.55rem; }
+.ab-study-hero .ab-case-cover { min-height: 18rem; border-radius: .7rem; }
+.ab-study-body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.5fr); gap: 2rem; }
+.ab-study-body h2 { font-size: clamp(1.65rem, 3vw, 2.5rem); }
+.ab-study-body article section + section { margin-top: 2.3rem; }
+.ab-study-body article p { margin-top: .65rem; color: var(--ab-muted); max-width: 67ch; }
+.ab-work-index h1 { max-width: none; }
+.ab-work-index > p { color: var(--ab-muted); margin: 1rem 0 2rem; }
+.ab-work-index > .ab-text-link { display: inline-block; margin-top: 1.5rem; }
+
+@media (max-width: 760px) {
+  .ab-featured, .ab-study-hero, .ab-study-body { grid-template-columns: 1fr; }
+}
+
+@media (min-width: 521px) {
+  .ab-supporting-projects { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

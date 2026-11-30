@@ -1,38 +1,11 @@
 import { useEffect } from "react";
 import { Helmet } from "react-helmet-async";
-import { Binary, Code2, GraduationCap, Layers3, MapPin, Sigma } from "lucide-react";
+import { Code2, GraduationCap, Layers3, MapPin } from "lucide-react";
 import { useData, type Project } from "../../contexts/DataContext";
 import { PortfolioContact } from "./PortfolioContact";
+import { CaseStudyCard, CaseStudyCover } from "./PortfolioWork";
+import { caseStudies, github } from "./work";
 import "./portfolio.css";
-
-const github = "https://github.com/Abtechguru";
-
-const publicProjects = [
-  {
-    title: "Nigeria Cultural Explorer",
-    category: "Cultural education",
-    description: "An interactive web project for exploring Nigerian culture through video.",
-    repository: "9ja_ai",
-    liveUrl: "https://9ja-ai.vercel.app",
-    icon: Binary,
-  },
-  {
-    title: "Mentor–Mentee",
-    category: "Web application",
-    description: "A mentorship app for sharing assignments between mentors and mentees.",
-    repository: "Mentor-mentee",
-    liveUrl: "https://abtechclass.vercel.app",
-    icon: GraduationCap,
-  },
-  {
-    title: "Scientific Calculator",
-    category: "Education tool",
-    description: "A responsive calculator for arithmetic, trigonometry, logarithms, powers and roots.",
-    repository: "Abtech-Scientific-Calculator",
-    liveUrl: "https://abtech-scientific-calculator.vercel.app",
-    icon: Sigma,
-  },
-];
 
 const navigation = [
   { href: "#projects", label: "Work" },
@@ -119,8 +92,8 @@ export function ModernPortfolio() {
         <section className="ab-hero">
           <div className="ab-wrap ab-hero-inner">
             <div>
-              <p className="ab-label ab-role">{title}</p>
-              <h1>I build web apps with AI.<br /><em>I teach mathematics.</em></h1>
+              <p className="ab-label ab-role">{fullName} · {location || "Software developer"}</p>
+              <h1>Full-stack development <em>with applied AI.</em></h1>
               <p className="ab-intro">{bio}</p>
               <div className="ab-actions">
                 <a className="ab-button ab-primary" href="#projects">View my work</a>
@@ -143,25 +116,26 @@ export function ModernPortfolio() {
         <section className="ab-section ab-wrap" id="projects" aria-labelledby="ab-work-heading">
           <div className="ab-section-head">
             <div><p className="ab-label">Portfolio</p><h2 id="ab-work-heading">Selected work</h2></div>
-            <a className="ab-text-link" href={github}>More projects on GitHub</a>
+            <a className="ab-text-link" href="/work">View all case studies</a>
           </div>
-          <div className="ab-grid">
-            {projects.length > 0 ? projects.map((project) => <ProjectCard key={project.id} project={project} />)
-              : publicProjects.map(({ title, category, description, repository, liveUrl, icon: Icon }) => (
-                <article className="ab-card" key={repository}>
-                  <div className="ab-card-art"><Icon aria-hidden="true" /></div>
-                  <div className="ab-card-body">
-                    <p className="ab-label">{category}</p>
-                    <h3>{title}</h3>
-                    <p>{description}</p>
-                    <div className="ab-links">
-                      <a href={liveUrl}>Live project</a>
-                      <a href={`${github}/${repository}`}>Source code</a>
-                    </div>
-                  </div>
-                </article>
-              ))}
+          <article className="ab-featured">
+            <CaseStudyCover study={caseStudies[0]} />
+            <div className="ab-featured-copy">
+              <p className="ab-label">{caseStudies[0].category}</p>
+              <h3>{caseStudies[0].title}</h3>
+              <p>{caseStudies[0].description}</p>
+              <a className="ab-button ab-outline" href={`/work/${caseStudies[0].slug}`}>Read the case study</a>
+            </div>
+          </article>
+          <div className="ab-grid ab-home-projects ab-supporting-projects">
+            {caseStudies.slice(1).map((study) => <CaseStudyCard key={study.slug} study={study} />)}
           </div>
+          {projects.length > 0 && (
+            <div className="ab-home-projects">
+              <h3>More projects</h3>
+              <div className="ab-grid">{projects.map((project) => <ProjectCard key={project.id} project={project} />)}</div>
+            </div>
+          )}
         </section>
 
         <section className="ab-band" id="services">
