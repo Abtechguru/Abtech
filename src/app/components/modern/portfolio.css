@@ -166,3 +166,14 @@
 @media (min-width: 521px) {
   .ab-supporting-projects { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+
+.ab-github { margin-top: clamp(3rem, 7vw, 6rem); border-top: 1px solid var(--ab-line); padding-top: clamp(2rem, 5vw, 4rem); }
+.ab-github > p { margin-block: .7rem; color: var(--ab-muted); }
+.ab-activity { list-style: none; padding: 0; margin: .7rem 0 2.2rem; }
+.ab-activity li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .25rem 1rem; border-bottom: 1px solid var(--ab-line); padding: .6rem 0; }
+.ab-activity a { text-decoration: underline; text-underline-offset: .2em; }
+.ab-activity time { color: var(--ab-muted); }
+.ab-repo-search { display: grid; gap: .3rem; font-weight: 650; margin-top: .8rem; max-width: 31rem; }
+.ab-repo-search input { background: white; border: 1px solid #66796c; border-radius: .35rem; padding: .5rem .65rem; }
+.ab-repos .ab-card { min-height: 100%; }
+.ab-repos .ab-details button { text-decoration: underline; cursor: pointer; }

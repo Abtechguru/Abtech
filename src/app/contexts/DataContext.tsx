@@ -57,6 +57,7 @@ interface Experience {
 }
 
 interface ProfileData {
+  id?: string;
   fullName: string;
   title: string;
   location: string;
@@ -130,8 +131,8 @@ const DEFAULT_PROFILE: ProfileData = {
   phone: "07041514615",
   whatsapp: "2347041514615",
   bio: "Fullstack Engineer & Math Specialist crafting production-grade AI systems and empowering the next generation of engineers.",
-  github: "https://github.com/lateefabiodun",
-  linkedin: "https://linkedin.com/in/lateefabiodun",
+  github: "https://github.com/Abtechguru",
+  linkedin: "https://www.linkedin.com/in/abtechfullstack/",
   behance: "https://behance.net/lateefabiodun",
   website: "https://lateefabiodun.dev",
   viewCount: 0,
@@ -203,6 +204,7 @@ export function DataProvider({ children }: { children: React.ReactNode }) {
 
       if (profile) {
         setProfileDataState({
+          id: profile.id,
           fullName: profile.full_name || "",
           title: profile.title || "",
           location: profile.location || "",
@@ -313,6 +315,7 @@ export function DataProvider({ children }: { children: React.ReactNode }) {
 
         if (profile) {
           setProfileDataState({
+            id: profile.id,
             fullName: profile.full_name || "",
             title: profile.title || "",
             location: profile.location || "",

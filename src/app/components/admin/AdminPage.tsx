@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { CertificationsManager } from "./CertificationsManager";
 import { AdminLayout } from "./AdminLayout";
 import { Overview } from "./Overview";
 import { ProjectsManager } from "./ProjectsManager";
@@ -30,6 +31,8 @@ export function AdminPage({ onLogout }: AdminPageProps) {
         return <ServicesManager />;
       case "skills":
         return <SkillsManager />;
+      case "certifications":
+        return <CertificationsManager />;
       case "experience":
         return <ExperienceManager />;
       case "messages":

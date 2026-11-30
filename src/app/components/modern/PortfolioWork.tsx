@@ -1,4 +1,5 @@
 import { Helmet } from "react-helmet-async";
+import { GithubPortfolio } from "./GithubPortfolio";
 import { useData } from "../../contexts/DataContext";
 import { caseStudies, github, type CaseStudy } from "./work";
 import "./portfolio.css";
@@ -90,7 +91,7 @@ export function PortfolioWork({ path }: { path: string }) {
             <h1>{slug ? "Project not found" : "Selected work"}</h1>
             {slug ? <p>Explore the available case studies below.</p> : <p>Explore the problems, engineering decisions and source code behind my projects.</p>}
             <div className="ab-grid">{caseStudies.map((item) => <CaseStudyCard key={item.slug} study={item} />)}</div>
-            <a className="ab-text-link" href={github}>More projects on GitHub</a>
+            {!slug && <GithubPortfolio />}
           </section>
         )}
       </main>

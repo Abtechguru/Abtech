@@ -10,7 +10,8 @@ import {
   LogOut,
   Menu,
   X,
-  GraduationCap
+  GraduationCap,
+  Award
 } from "lucide-react";
 import { useState } from "react";
 
@@ -28,6 +29,7 @@ export function AdminLayout({ children, activeTab, onTabChange }: AdminLayoutPro
     { id: "projects", label: "Projects", icon: FolderKanban },
     { id: "pricing", label: "Pricing", icon: Briefcase },
     { id: "skills", label: "Skills", icon: Code2 },
+    { id: "certifications", label: "Certifications", icon: Award },
     { id: "experience", label: "Experience", icon: Briefcase },
     { id: "messages", label: "Messages", icon: MessageSquare },
     { id: "analytics", label: "Analytics", icon: BarChart3 },
@@ -63,7 +65,7 @@ export function AdminLayout({ children, activeTab, onTabChange }: AdminLayoutPro
           </button>
         </div>
 
-        <nav className="p-4 space-y-2">
+        <nav className="max-h-[calc(100dvh-12rem)] overflow-y-auto p-4 space-y-2">
           {menuItems.map((item) => (
             <motion.button
               key={item.id}

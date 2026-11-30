@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import { Helmet } from "react-helmet-async";
 import { Code2, GraduationCap, Layers3, MapPin } from "lucide-react";
 import { useData, type Project } from "../../contexts/DataContext";
+import { PortfolioCertifications } from "./PortfolioCertifications";
 import { PortfolioContact } from "./PortfolioContact";
 import { CaseStudyCard, CaseStudyCover } from "./PortfolioWork";
 import { caseStudies, github } from "./work";
@@ -61,6 +62,9 @@ function ProjectCard({ project }: { project: Project }) {
 export function ModernPortfolio() {
   const { profileData, projects, services, skills, testimonials, experience, incrementProfileView } = useData();
   const { fullName, title, location, bio, profilePhoto, linkedin } = profileData;
+  const profileLinkedIn = linkedin && !/^https:\/\/(?:www\.)?linkedin\.com\/in\/lateefabiodun\/?$/i.test(linkedin)
+    ? linkedin
+    : "https://www.linkedin.com/in/abtechfullstack/";
   const initials = fullName.trim().split(/\s+/).slice(0, 2).map((word) => word.charAt(0)).join("");
 
   useEffect(() => {
@@ -98,6 +102,7 @@ export function ModernPortfolio() {
               <div className="ab-actions">
                 <a className="ab-button ab-primary" href="#projects">View my work</a>
                 <a className="ab-button ab-outline" href="#contact">Discuss a project</a>
+                <a className="ab-text-link" href={profileLinkedIn}>LinkedIn</a>
               </div>
             </div>
             <div className="ab-profile">
@@ -116,7 +121,7 @@ export function ModernPortfolio() {
         <section className="ab-section ab-wrap" id="projects" aria-labelledby="ab-work-heading">
           <div className="ab-section-head">
             <div><p className="ab-label">Portfolio</p><h2 id="ab-work-heading">Selected work</h2></div>
-            <a className="ab-text-link" href="/work">View all case studies</a>
+            <div className="ab-links"><a href="/work">All case studies</a><a href="/work#github">GitHub activity and repositories</a></div>
           </div>
           <article className="ab-featured">
             <CaseStudyCover study={caseStudies[0]} />
@@ -180,7 +185,7 @@ export function ModernPortfolio() {
             ))}
             <div className="ab-links">
               <a href={github}>GitHub</a>
-              {linkedin && <a href={linkedin}>LinkedIn</a>}
+              <a href={profileLinkedIn}>LinkedIn</a>
             </div>
           </div>
         </section>
@@ -212,6 +217,7 @@ export function ModernPortfolio() {
           </div>
         </section>
 
+        {profileData.id && <PortfolioCertifications key={profileData.id} profileId={profileData.id} />}
         <PortfolioContact />
       </main>
 
