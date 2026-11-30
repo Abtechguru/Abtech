@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { PortfolioWork } from "./components/modern/PortfolioWork";
 import { ModernPortfolio } from "./components/modern/ModernPortfolio";
 import { ModernTeaching } from "./components/modern/ModernTeaching";
 import { AdminPage } from "./components/admin/AdminPage";
@@ -13,23 +14,14 @@ if (typeof window !== 'undefined') {
 }
 
 function AppContent() {
-  const [currentPath, setCurrentPath] = useState<"portfolio" | "admin" | "teaching">("portfolio");
+  const [currentPath, setCurrentPath] = useState(() => window.location.pathname);
   const { isAuthenticated, logout } = useData();
 
   useEffect(() => {
     // Initialize error handler early
     initErrorHandler();
 
-    const checkPath = () => {
-      const path = window.location.pathname;
-      if (path === "/admin" || path.startsWith("/admin")) {
-        setCurrentPath("admin");
-      } else if (path === "/teaching") {
-        setCurrentPath("teaching");
-      } else {
-        setCurrentPath("portfolio");
-      }
-    };
+    const checkPath = () => setCurrentPath(window.location.pathname);
 
     checkPath();
 
@@ -39,23 +31,27 @@ function AppContent() {
 
   const handleLoginSuccess = () => {
     window.history.pushState({}, "", "/admin");
-    setCurrentPath("admin");
+    setCurrentPath("/admin");
   };
 
   const handleLogout = () => {
     logout();
     window.history.pushState({}, "", "/");
-    setCurrentPath("portfolio");
+    setCurrentPath("/");
   };
 
-  if (currentPath === "admin") {
+  if (currentPath.startsWith("/admin")) {
     if (!isAuthenticated) {
       return <AdminLogin onLoginSuccess={handleLoginSuccess} />;
     }
     return <AdminPage onLogout={handleLogout} />;
   }
 
-  if (currentPath === "teaching") {
+  if (currentPath === "/work" || currentPath.startsWith("/work/")) {
+    return <PortfolioWork path={currentPath} />;
+  }
+
+  if (currentPath === "/teaching") {
     return (
       <>
         <ModernTeaching />
